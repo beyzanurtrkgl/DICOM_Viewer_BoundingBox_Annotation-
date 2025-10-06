@@ -1,0 +1,126 @@
+.viewer-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  background: #1a1a1a;
+  overflow: hidden;
+}
+
+
+.canvas-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 100;
+  pointer-events: none;
+}
+
+
+.viewer-container[data-tool="annotation"] .canvas-container,
+.viewer-container[data-tool="select"] .canvas-container {
+  pointer-events: auto;
+}
+
+.canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #2a2a2a;
+}
+
+.dicom-canvas {
+  display: block;
+  background: #000;
+  min-width: 512px;
+  min-height: 512px;
+  position: relative;
+}
+
+/* Cornerstone canvas stilleri */
+.dicom-canvas canvas {
+  position: relative !important;
+  display: block !important;
+  margin: 0 auto !important;
+}
+
+/* Fabric canvas stilleri */
+#fabricCanvas,
+canvas[data-fabric] {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Annotation cursor */
+.annotation-mode,
+.viewer-container[data-tool="annotation"] {
+  cursor: crosshair !important;
+}
+
+.viewer-container[data-tool="annotation"] .canvas-container {
+  cursor: crosshair !important;
+}
+
+/* Z-index management */
+.viewer-controls,
+.loading-overlay,
+.status-bar {
+  z-index: 2000 !important;
+}
+
+/* Canvas container z-index management */
+.canvas-container {
+  z-index: 100 !important;
+}
+
+
+canvas {
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+
+button:not(:disabled):hover {
+  opacity: 0.9;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed !important;
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-spinner {
+  &::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 40px;
+    border: 4px solid #333;
+    border-top: 4px solid #4a90e2;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 15px;
+  }
+}

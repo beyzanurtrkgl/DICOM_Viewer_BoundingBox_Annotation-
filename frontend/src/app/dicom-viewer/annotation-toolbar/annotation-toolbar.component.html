@@ -1,0 +1,78 @@
+<!-- annotation-toolbar.component.html -->
+<div class="toolbar-container">
+  <!-- Annotation Tools -->
+  <div class="tool-group">
+    <h4>Annotation Tools</h4>
+    <div class="tool-buttons">
+      <button class="tool-btn annotation-btn" [class.active]="activeTool === 'annotation'"
+        (click)="selectTool('annotation')" title="Draw Bounding Box (A)">
+        <i class="icon-annotation">📦</i>
+        <span>Draw Box</span>
+      </button>
+
+      <button class="tool-btn" [class.active]="activeTool === 'select'" (click)="selectTool('select')"
+        title="Select Annotation (S)">
+        <i class="icon-select">👆</i>
+        <span>Select</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Annotation Style Ayarları -->
+  <div class="style-group" *ngIf="activeTool === 'annotation' || activeTool === 'select'">
+    <h4>Style Settings</h4>
+
+    <!-- Line Type -->
+    <div class="style-option">
+      <label>Line Type:</label>
+      <div class="radio-group">
+        <label class="radio-label">
+          <input type="radio" name="lineType" value="solid" [checked]="currentStyle.lineType === 'solid'"
+            (change)="updateStyle({ lineType: 'solid' })">
+          <span>Solid</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="lineType" value="dashed" [checked]="currentStyle.lineType === 'dashed'"
+            (change)="updateStyle({ lineType: 'dashed' })">
+          <span>Dashed</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Renk ayarları -->
+    <div class="style-option">
+      <label>Color:</label>
+      <div class="color-picker">
+        <input type="color" [value]="currentStyle.color" (change)="updateStyle({ color: $any($event.target).value })">
+        <span class="color-value">{{ currentStyle.color }}</span>
+      </div>
+    </div>
+
+    <!-- Line Width -->
+    <div class="style-option">
+      <label>Width:</label>
+      <div class="width-control">
+        <input type="range" min="1" max="5" [value]="currentStyle.width"
+          (input)="updateStyle({ width: +$any($event.target).value })">
+        <span class="width-value">{{ currentStyle.width }}px</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Detection Component -->
+  <app-ai-detection [dicomElement]="dicomElement" [currentStyle]="currentStyle" [currentSlice]="currentSlice"
+    (detectionsFound)="onAIDetectionsFound($event)" (detectionStarted)="onAIDetectionStarted()"
+    (detectionCompleted)="onAIDetectionCompleted($event)" (detectionFailed)="onAIDetectionFailed($event)">
+  </app-ai-detection>
+
+  <!-- Tüm annotationları temizleme -->
+  <div class="action-group">
+    <h4>Actions</h4>
+    <div class="action-buttons">
+      <button class="action-btn clear-btn" (click)="clearAllAnnotations()">
+        <i class="icon-clear">🗑️</i>
+        <span>Clear All</span>
+      </button>
+    </div>
+  </div>
+</div>

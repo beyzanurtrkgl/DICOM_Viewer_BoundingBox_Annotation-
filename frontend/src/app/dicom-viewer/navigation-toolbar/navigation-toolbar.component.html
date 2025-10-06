@@ -1,0 +1,64 @@
+<div class="toolbar-container">
+  <!-- Tool Selection -->
+  <div class="tool-group">
+    <h4>Navigation Tools</h4>
+    <div class="tool-buttons">
+      <button class="tool-btn" [class.active]="activeTool === 'pan'" (click)="selectTool('pan')" title="Pan (P)">
+        <i class="icon-pan">🖐️</i>
+        <span>Pan</span>
+      </button>
+
+      <button class="tool-btn" [class.active]="activeTool === 'zoom'" (click)="selectTool('zoom')" title="Zoom (Z)">
+        <i class="icon-zoom">🔍</i>
+        <span>Zoom</span>
+      </button>
+
+      <button class="tool-btn" [class.active]="activeTool === 'windowing'" (click)="selectTool('windowing')"
+        title="Window/Level (W)">
+        <i class="icon-windowing">🌈</i>
+        <span>W/L</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CT Presets -->
+  <div class="preset-group">
+    <h4>CT Presets</h4>
+    <div class="preset-buttons">
+      <button class="preset-btn" (click)="applyPreset('lung')" title="Lung Preset (1)">
+        <span>Lung</span>
+      </button>
+
+      <button class="preset-btn" (click)="applyPreset('mediastinum')" title="Mediastinum Preset (2)">
+        <span>Mediastinum</span>
+      </button>
+
+      <button class="preset-btn" (click)="applyPreset('bone')" title="Bone Preset (3)">
+        <span>Bone</span>
+      </button>
+
+      <button class="preset-btn" (click)="applyPreset('brain')" title="Brain Preset (4)">
+        <span>Brain</span>
+      </button>
+
+      <button class="preset-btn" (click)="applyPreset('abdomen')" title="Abdomen Preset (5)">
+        <span>Abdomen</span>
+      </button>
+
+      <button class="preset-btn" (click)="applyPreset('liver')" title="Liver Preset (6)">
+        <span>Liver</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Reset & Actions -->
+  <div class="action-group">
+    <h4>Actions</h4>
+    <div class="action-buttons">
+      <button class="action-btn reset-btn" (click)="resetView()" title="Reset View (R)">
+        <i class="icon-reset">🔄</i>
+        <span>Reset</span>
+      </button>
+    </div>
+  </div>
+</div>

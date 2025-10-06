@@ -1,0 +1,33 @@
+<!--ai-detection.component.html -->
+<div class="ai-detection-container">
+  <!-- Model Durumu -->
+  <div class="model-status">
+    <span class="status-badge" [class.ready]="modelReady">
+      {{ modelReady ? '✓ Model Ready' : '⏳ Loading...' }}
+    </span>
+  </div>
+
+  <!-- Tespit Butonu -->
+  <button class="detection-btn" [disabled]="isDetecting || !modelReady" (click)="runDetection()">
+    {{ isDetecting ? '🔄 Detecting...' : '🤖 AI Auto-Detect' }}
+  </button>
+
+  <!-- Son Tespit Bilgisi -->
+  <div class="detection-info" *ngIf="lastDetectionCount > 0">
+    <span>Last detection: {{ lastDetectionCount }} regions detected</span>
+  </div>
+
+  <!-- Ayarlar Butonu -->
+  <button class="settings-btn" (click)="toggleSettings()">
+    ⚙️ Settings
+  </button>
+
+  <!-- Ayarlar Paneli -->
+  <div class="settings-panel" *ngIf="showSettings">
+    <div class="setting-item">
+      <label>Confidence Threshold: {{ (confidenceThreshold * 100).toFixed(0) }}%</label>
+      <input type="range" min="0" max="1" step="0.05" [value]="confidenceThreshold"
+        (input)="updateThreshold(+$any($event.target).value)">
+    </div>
+  </div>
+</div>

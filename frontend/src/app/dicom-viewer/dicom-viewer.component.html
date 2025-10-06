@@ -1,0 +1,64 @@
+<!--parent dicom-viewer-->
+<div class="dicom-viewer-container">
+  <!-- Sol Sidebar -->
+  <div class="sidebar">
+    <!-- Navigation Toolbar Section -->
+    <div class="toolbar-section">
+      <h3>Navigation Tools</h3>
+      <app-navigation-toolbar [selectedTool]="currentNavigationTool" [activeTool]="activeTool"
+        (toolChanged)="onNavigationToolChanged($event)" (resetViewTriggered)="onResetViewTriggered()"
+        #navigationToolbar>
+      </app-navigation-toolbar>
+    </div>
+
+    <!-- Annotation Toolbar Section -->
+    <div class="toolbar-section">
+      <h3>Annotation Tools</h3>
+      <app-annotation-toolbar [selectedTool]="currentAnnotationTool" [activeTool]="activeTool"
+        [currentStyle]="annotationStyle" [currentSlice]="currentSlice" [totalSlices]="totalSlices"
+        (toolChanged)="onAnnotationToolChanged($event)" (styleChanged)="onStyleChanged($event)"
+        (autoDetectionTriggered)="onAutoDetectionTriggered()" (clearAllTriggered)="onClearAllTriggered()"
+        (annotationCreated)="onAnnotationCreated($event)" #annotationToolbar>
+      </app-annotation-toolbar>
+    </div>
+
+    <!-- Export ROI Section -->
+    <div class="toolbar-section">
+      <app-export-roi [dicomElement]="navigationToolbar?.dicomElement || null"
+        [fabricCanvas]="annotationToolbar?.getFabricCanvas() || null"
+        [selectedObject]="annotationToolbar?.getActiveObject() || null" [currentSlice]="currentSlice">
+      </app-export-roi>
+    </div>
+
+
+  </div>
+
+  <!-- Ana Viewport -->
+  <div class="main-viewport">
+    <div class="viewport-header">
+      <h2>DICOM Viewer</h2>
+      <div class="slice-info">
+        <span>Slice: {{ currentSlice + 1 }} / {{ totalSlices }}</span>
+      </div>
+      <!-- File Upload Section -->
+      <div class="upload-section">
+        <input type="file" multiple webkitdirectory (change)="onFolderSelected($event)" accept=".dcm" class="file-input"
+          #folderInput>
+        <button class="upload-btn" (click)="folderInput.click()" [class.active]="showFileUpload"
+          title="Upload DICOM files">
+          📁 Upload Files
+        </button>
+      </div>
+    </div>
+
+    <!-- Child Viewer Component -->
+    <app-viewer [imageIds]="imageIds" [loadedFiles]="loadedFiles" [loading]="loading" [activeTool]="activeTool"
+      [currentSlice]="currentSlice" [totalSlices]="totalSlices" (imageLoaded)="onImageLoaded($event)"
+      (error)="onError($event)" (dicomElementReady)="onDicomElementReady($event)"
+      (fabricCanvasReady)="onFabricCanvasReady($event)" (sliceChanged)="onSliceChanged($event)"
+      (imageRendered)="onImageRendered()" #viewerComponent>
+    </app-viewer>
+
+  </div>
+
+</div>

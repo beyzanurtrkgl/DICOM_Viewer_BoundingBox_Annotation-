@@ -1,0 +1,62 @@
+<div class="export-roi-container">
+  <h3 class="export-title">DOWNLOAD</h3>
+
+  <!-- Export Ayarları -->
+  <div class="export-settings">
+
+    <!-- Format Seçimi -->
+    <div class="setting-group">
+      <label class="setting-label">Format:</label>
+      <div class="format-options">
+        <button class="format-btn" [class.active]="exportFormat === 'jpeg'" (click)="exportFormat = 'jpeg'"
+          title="JPEG format (küçük dosya boyutu)">
+          JPEG
+        </button>
+        <button class="format-btn" [class.active]="exportFormat === 'png'" (click)="exportFormat = 'png'"
+          title="PNG format (kayıpsız)">
+          PNG
+        </button>
+      </div>
+    </div>
+
+    <!-- Checkbox Seçenekleri -->
+    <div class="setting-group">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="includeAnnotations" class="checkbox-input">
+        <span class="checkbox-text">Include annotations</span>
+      </label>
+    </div>
+
+    <div class="setting-group">
+      <label class="checkbox-label">
+        <input type="checkbox" [(ngModel)]="includeMetadata" class="checkbox-input">
+        <span class="checkbox-text">Download metadata (JSON)</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Export Butonları -->
+  <div class="export-actions">
+
+    <!-- Seçili ROI Export -->
+    <button class="export-btn export-roi-btn" [disabled]="!canExportROI" (click)="exportSelectedROI()"
+      [title]="canExportROI ? 'Seçili alanı indir' : 'Lütfen önce bir alan seçin'">
+      <span class="btn-icon">📦</span>
+      <span class="btn-text">Download Selected Area</span>
+    </button>
+
+    <!-- Full Viewport Export -->
+    <button class="export-btn export-viewport-btn" [disabled]="!canExportViewport" (click)="exportFullViewport()"
+      [title]="canExportViewport ? 'Tüm ekranı indir' : 'Viewport bulunamadı'">
+      <span class="btn-icon">🖼️</span>
+      <span class="btn-text">Download Full Screen</span>
+    </button>
+  </div>
+
+  <!-- Info mesajı -->
+  <div class="export-info" *ngIf="!canExportROI">
+    <p class="info-text">
+      ℹ️ To download an area, first select an annotation using the Select tool.
+    </p>
+  </div>
+</div>
